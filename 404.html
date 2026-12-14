@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><meta name="generator" content="kcms-relay-2">
+<title>التسجيل في البطولة – KCMS</title>
+<style>body{font-family:Tahoma,Arial,sans-serif;background:#f5f5f5;color:#222;display:flex;min-height:100vh;align-items:center;justify-content:center;margin:0}
+.c{background:#fff;border-radius:14px;padding:28px 24px;max-width:420px;text-align:center;box-shadow:0 2px 12px #0001}
+h1{font-size:20px;margin:0 0 10px}p{margin:8px 0;line-height:1.7}.s{color:#777;font-size:13px}
+button{background:#b91c1c;color:#fff;border:0;border-radius:8px;padding:10px 20px;font-size:15px;cursor:pointer;margin-top:10px}</style></head>
+<body><div class="c"><h1>التسجيل في البطولة</h1><p id="m">جارٍ فتح صفحة التسجيل…</p><p class="s" id="e"></p>
+<button id="b" hidden onclick="go()">إعادة المحاولة</button></div>
+<script>
+var API="https://api.github.com/repos/mohamed-khalid246/kcms-reg/contents/current.json";
+function tok(){var q=new URLSearchParams(location.search).get('t')||'';var m=location.pathname.match(/register\/([A-Za-z0-9_-]{1,64})/);var t=q||(m?m[1]:'')||location.hash.replace(/^#\/?/,'');return /^[A-Za-z0-9_-]{1,64}$/.test(t)?t:'';}
+function show(a,b){document.getElementById('m').textContent=a;document.getElementById('e').textContent=b||'';document.getElementById('b').hidden=false;}
+function load(u,h){return fetch(u,{cache:'no-store',headers:h||{}}).then(function(r){if(!r.ok)throw 0;return r.json();});}
+function go(){
+  document.getElementById('b').hidden=true;document.getElementById('m').textContent='جارٍ فتح صفحة التسجيل…';
+  load(API,{Accept:'application/vnd.github.raw+json'}).catch(function(){return load('current.json?v='+Date.now());}).then(function(j){
+    var u=String(j&&j.url||'');
+    if(!/^https:\/\/[a-z0-9.-]+$/i.test(u)){show('التسجيل غير متاح حالياً.','الجهاز المنظم للبطولة غير متصل الآن. حاول بعد قليل.');return;}
+    var t=tok();location.replace(u+(t?'/register/'+t:''));
+  }).catch(function(){show('تعذر فتح صفحة التسجيل.','تأكد من اتصالك بالإنترنت ثم أعد المحاولة.');});
+}
+go();
+</script></body></html>
